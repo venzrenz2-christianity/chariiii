@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#667eea">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Congratulations Graduate! 🎓</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Congratulations Juliet & Charie! 🎓</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -23,6 +23,8 @@
             --accent: #f093fb;
             --gold: #ffd700;
             --dark: #1a1a2e;
+            --pink: #ff6b9d;
+            --coral: #ff8a80;
         }
 
         html {
@@ -49,7 +51,7 @@
             z-index: 9999;
         }
 
-        /* Hero Section - Mobile Optimized */
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -141,45 +143,234 @@
             }
         }
 
-        /* Photo Section - Mobile Optimized */
-        .photo-section {
-            padding: 3rem 1rem;
-            background: white;
+        /* ============================================
+           NEW CREATIVE DUAL PHOTO SECTION
+           ============================================ */
+        .duo-section {
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe5ec 50%, #fff5f7 100%);
             position: relative;
+            overflow: hidden;
         }
 
-        .photo-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
+        /* Floating decorative elements */
+        .duo-section::before,
+        .duo-section::after {
+            content: '✨';
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: twinkle 3s infinite;
+        }
+        .duo-section::before { top: 10%; left: 5%; }
+        .duo-section::after { bottom: 10%; right: 5%; animation-delay: 1.5s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
         }
 
-        .photo-frame {
-            position: relative;
-            padding: 15px;
-            background: white;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            transform: rotate(-2deg);
-            transition: transform 0.3s;
-            border-radius: 10px;
-        }
-
-        .photo-frame img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 10px;
-        }
-
-        .photo-caption {
+        .duo-header {
             text-align: center;
-            margin-top: 1.5rem;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.2rem, 5vw, 1.5rem);
-            color: var(--dark);
+            margin-bottom: 3rem;
         }
 
-        /* Journey Timeline - Mobile Optimized */
+        .duo-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            background: linear-gradient(135deg, var(--primary), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .duo-header p {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: var(--secondary);
+        }
+
+        /* The Two Photo Frames Container */
+        .duo-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* Individual Polaroid Frame */
+        .polaroid {
+            background: white;
+            padding: 15px 15px 60px 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            position: relative;
+            width: 280px;
+            max-width: 85vw;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 60px;
+            height: 20px;
+            background: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+
+        .polaroid.juliet {
+            transform: rotate(-5deg);
+        }
+
+        .polaroid.charie {
+            transform: rotate(5deg);
+        }
+
+        .polaroid:hover, .polaroid:active {
+            transform: rotate(0deg) scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 2px;
+            display: block;
+            filter: saturate(1.1);
+        }
+
+        .polaroid-name {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .polaroid.juliet .polaroid-name {
+            color: var(--pink);
+        }
+
+        .polaroid.charie .polaroid-name {
+            color: var(--primary);
+        }
+
+        /* The Heart Connector */
+        .heart-connector {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #ff4757;
+            animation: heartBeat 1.5s infinite;
+            z-index: 5;
+            text-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+            background: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            25% { transform: translate(-50%, -50%) scale(1.15); }
+            50% { transform: translate(-50%, -50%) scale(1); }
+            75% { transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        .duo-quote {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .duo-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 80px;
+            color: var(--pink);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .duo-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            color: var(--dark);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .duo-quote .duo-names {
+            margin-top: 1rem;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--pink), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Mobile Responsive for Duo Section */
+        @media (max-width: 700px) {
+            .duo-container {
+                flex-direction: column;
+                gap: 4rem;
+            }
+
+            .polaroid.juliet,
+            .polaroid.charie {
+                transform: rotate(0deg);
+            }
+
+            .heart-connector {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: -2rem auto;
+            }
+
+            @keyframes heartBeat {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.15); }
+            }
+
+            .polaroid img {
+                height: 350px;
+            }
+        }
+
+        /* Journey Timeline */
         .journey-section {
             padding: 3rem 1rem;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
@@ -234,7 +425,7 @@
             line-height: 1.6;
         }
 
-        /* Wishes Section - Mobile Optimized */
+        /* Wishes Section */
         .wishes-section {
             padding: 3rem 1rem;
             background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
@@ -292,7 +483,7 @@
             line-height: 1.5;
         }
 
-        /* Interactive Message - Mobile Optimized */
+        /* Message Section */
         .message-section {
             padding: 3rem 1rem;
             background: white;
@@ -337,7 +528,7 @@
             line-height: 1.6;
         }
 
-        /* Footer - Mobile Optimized */
+        /* Footer */
         .footer {
             background: var(--dark);
             color: white;
@@ -345,40 +536,7 @@
             padding: 2rem 1rem;
         }
 
-        .footer-heart {
-            color: #e74c3c;
-            animation: heartbeat 1.5s ease-in-out infinite;
-            display: inline-block;
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        /* Sparkle Effect */
-        .sparkle {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: white;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: sparkle 1s forwards;
-        }
-
-        @keyframes sparkle {
-            0% {
-                transform: scale(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(2) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Music Control - Mobile Optimized */
+        /* Music Control */
         .music-control {
             position: fixed;
             bottom: 20px;
@@ -415,26 +573,6 @@
             50% { box-shadow: 0 0 0 15px rgba(102, 126, 234, 0); }
         }
 
-        /* Prevent zoom on double tap for iOS */
-        @media touch {
-            * {
-                touch-action: manipulation;
-            }
-        }
-
-        /* Landscape orientation optimization */
-        @media screen and (orientation: landscape) and (max-height: 500px) {
-            .hero {
-                min-height: auto;
-                padding: 2rem 1rem;
-            }
-            .graduation-cap {
-                font-size: 3rem;
-                margin-bottom: 1rem;
-            }
-        }
-
-        /* Reduce motion for accessibility */
         @media (prefers-reduced-motion: reduce) {
             * {
                 animation-duration: 0.01ms !important;
@@ -451,32 +589,53 @@
     <section class="hero">
         <div class="graduation-cap" onclick="throwConfetti()" role="button" tabindex="0" aria-label="Throw confetti">🎓</div>
         <h1>Congratulations!</h1>
-        <p class="subtitle">You Did It! 🎉</p>
+        <p class="subtitle">Juliet & Charie Did It! 🎉</p>
         <p class="hero-message">
-            Today marks the beginning of a new chapter in your amazing journey. 
-            Your hard work, dedication, and perseverance have paid off!
+            Two amazing graduates, one incredible journey. 
+            Your hard work, dedication, and friendship have led to this beautiful moment!
         </p>
-        <button class="cta-button" onclick="scrollToPhoto()" aria-label="View your gift">
+        <button class="cta-button" onclick="scrollToDuo()" aria-label="View your gift">
             <i class="fas fa-gift"></i> Open Your Gift
         </button>
     </section>
 
-    <!-- Photo Section -->
-    <section class="photo-section" id="photo">
-        <div class="photo-container">
-            <div class="photo-frame">
-                <img src="charie.jpg" alt="Graduate Photo">
+    <!-- ============================================
+         NEW CREATIVE DUAL PHOTO SECTION
+         ============================================ -->
+    <section class="duo-section" id="duo">
+        <div class="duo-header">
+            <h2>✨ The Dynamic Duo ✨</h2>
+            <p>Partners in graduation, partners for life</p>
+        </div>
+
+        <div class="duo-container">
+            <!-- Juliet's Polaroid -->
+            <div class="polaroid juliet" onclick="throwConfetti()">
+                <img src="juliet.jpg" alt="Juliet">
+                <div class="polaroid-name">Juliet 💖</div>
             </div>
-            <p class="photo-caption">
-                <i class="fas fa-star" style="color: var(--gold);"></i>
-                Class of 2026
-                <i class="fas fa-star" style="color: var(--gold);"></i>
-            </p>
+
+            <!-- Heart Connector -->
+            <div class="heart-connector">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <!-- Charie's Polaroid -->
+            <div class="polaroid charie" onclick="throwConfetti()">
+                <img src="charie.jpg" alt="Charie">
+                <div class="polaroid-name">Charie 💜</div>
+            </div>
+        </div>
+
+        <div class="duo-quote">
+            <p>Two graduates, one unforgettable journey. Side by side through every challenge, every late-night study session, and every dream chased. Today, you both shine brighter than ever!</p>
+            <div class="duo-names">Juliet & Charie 🎓</div>
         </div>
     </section>
+
     <audio id="bg-music" loop>
-    <source src="renz.mp3" type="audio/mpeg">
-</audio>
+        <source src="renz.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Journey Section -->
     <section class="journey-section">
@@ -485,44 +644,44 @@
             <div class="timeline-item">
                 <div class="timeline-icon"><i class="fas fa-seedling"></i></div>
                 <h3>The Beginning</h3>
-                <p>You started this journey with dreams in your heart and determination in your soul.</p>
+                <p>Two friends started this journey together with dreams in their hearts and determination in their souls.</p>
             </div>
             <div class="timeline-item">
                 <div class="timeline-icon"><i class="fas fa-book-reader"></i></div>
                 <h3>Hard Work & Dedication</h3>
-                <p>Countless hours of studying, late nights, and unwavering commitment to excellence.</p>
+                <p>Countless hours of studying, late nights, and unwavering commitment — supporting each other every step of the way.</p>
             </div>
             <div class="timeline-item">
                 <div class="timeline-icon"><i class="fas fa-trophy"></i></div>
-                <h3>Victory</h3>
-                <p>Today, you stand victorious! A graduate, ready to conquer the world!</p>
+                <h3>Victory Together</h3>
+                <p>Today, you both stand victorious! Two graduates, ready to conquer the world side by side!</p>
             </div>
         </div>
     </section>
 
     <!-- Wishes Section -->
     <section class="wishes-section">
-        <h2 class="section-title" style="color: white;">Wishes For You</h2>
+        <h2 class="section-title" style="color: white;">Wishes For You Both</h2>
         <div class="wishes-container">
-            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Success wish">
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0">
                 <i class="fas fa-rocket"></i>
                 <h3>Success</h3>
-                <p>May your career soar to new heights and may you achieve all your dreams!</p>
+                <p>May your careers soar to new heights and may you achieve all your dreams!</p>
             </div>
-            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Happiness wish">
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0">
                 <i class="fas fa-heart"></i>
                 <h3>Happiness</h3>
-                <p>May your life be filled with joy, love, and endless beautiful moments!</p>
+                <p>May your lives be filled with joy, love, and endless beautiful moments!</p>
             </div>
-            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Wisdom wish">
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0">
                 <i class="fas fa-lightbulb"></i>
                 <h3>Wisdom</h3>
                 <p>May you continue to learn, grow, and inspire others along the way!</p>
             </div>
-            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Strength wish">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Strength</h3>
-                <p>May you have the courage to face any challenge that comes your way!</p>
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0">
+                <i class="fas fa-user-friends"></i>
+                <h3>Friendship</h3>
+                <p>May your beautiful friendship last a lifetime, through every adventure ahead!</p>
             </div>
         </div>
     </section>
@@ -531,11 +690,11 @@
     <section class="message-section">
         <div class="message-box">
             <p class="message-text">
-                Congratulations on this incredible achievement! Your graduation is not just 
-                a milestone, but a testament to your hard work, resilience, and brilliant mind. 
-                As you step into this new chapter, remember that the world is waiting for your 
-                unique talents and contributions. Keep shining, keep dreaming, and keep being 
-                amazing. The future is yours to create!
+                To our dearest Juliet and Charie — Congratulations on this incredible achievement! 
+                Your graduation is not just a milestone, but a testament to your hard work, resilience, 
+                and brilliant minds. As you step into this new chapter, remember that the world is 
+                waiting for your unique talents. Keep shining together, keep dreaming big, and keep 
+                being amazing. The future is yours to create!
             </p>
             <div class="signature">
                 With Love & Pride,<br>
@@ -546,7 +705,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">© 2026 - Congratulations Again! 🎊</p>
+        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">© 2026 - Congratulations Juliet & Charie! 🎊</p>
     </footer>
 
     <!-- Music Control -->
@@ -555,7 +714,7 @@
     </button>
 
     <script>
-        // Confetti Animation - Optimized for Mobile
+        // Confetti Animation
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
         
@@ -568,7 +727,7 @@
         window.addEventListener('resize', resizeCanvas);
 
         let confetti = [];
-        const colors = ['#667eea', '#764ba2', '#f093fb', '#ffd700', '#ff6b6b', '#4ecdc4'];
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#ffd700', '#ff6b9d', '#4ecdc4'];
 
         class Confetti {
             constructor() {
@@ -599,7 +758,6 @@
         }
 
         function throwConfetti() {
-            // Limit confetti on mobile for performance
             const count = window.innerWidth < 768 ? 50 : 100;
             for (let i = 0; i < count; i++) {
                 confetti.push(new Confetti());
@@ -623,25 +781,20 @@
 
         animateConfetti();
 
-        // Scroll Functions
-        function scrollToPhoto() {
-            document.getElementById('photo').scrollIntoView({ behavior: 'smooth' });
+        // Scroll to Duo Section
+        function scrollToDuo() {
+            document.getElementById('duo').scrollIntoView({ behavior: 'smooth' });
             setTimeout(throwConfetti, 500);
         }
 
         // Intersection Observer for Timeline
-        const observerOptions = {
-            threshold: 0.3,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.3, rootMargin: '0px 0px -50px 0px' });
 
         document.querySelectorAll('.timeline-item').forEach(item => {
             observer.observe(item);
@@ -663,39 +816,40 @@
             throwConfetti();
         }
 
-     // Music Control
-let isPlaying = false;
-function toggleMusic() {
-    const icon = document.getElementById('music-icon');
-    const control = document.querySelector('.music-control');
-    const audio = document.getElementById('bg-music');
-    
-    isPlaying = !isPlaying;
-    if (isPlaying) {
-        icon.classList.remove('fa-music');
-        icon.classList.add('fa-pause');
-        control.classList.add('playing');
-        audio.play(); // This actually plays the music!
-    } else {
-        icon.classList.remove('fa-pause');
-        icon.classList.add('fa-music');
-        control.classList.remove('playing');
-        audio.pause(); // This pauses the music
-    }
-}
+        // Music Control
+        let isPlaying = false;
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            const control = document.querySelector('.music-control');
+            const audio = document.getElementById('bg-music');
+            
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                icon.classList.remove('fa-music');
+                icon.classList.add('fa-pause');
+                control.classList.add('playing');
+                audio.play();
+            } else {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-music');
+                control.classList.remove('playing');
+                audio.pause();
+            }
+        }
+
         // Auto-throw confetti on load
         window.addEventListener('load', () => {
             setTimeout(throwConfetti, 500);
             setTimeout(throwConfetti, 1500);
         });
 
-        // Touch feedback for better UX
-        document.querySelectorAll('.wish-card, .cta-button, .music-control').forEach(el => {
+        // Touch feedback
+        document.querySelectorAll('.wish-card, .cta-button, .music-control, .polaroid').forEach(el => {
             el.addEventListener('touchstart', function() {
-                this.style.transform = 'scale(0.95)';
+                this.style.transform = this.style.transform + ' scale(0.95)';
             });
             el.addEventListener('touchend', function() {
-                this.style.transform = '';
+                this.style.transform = this.style.transform.replace(' scale(0.95)', '');
             });
         });
 
@@ -712,16 +866,6 @@ function toggleMusic() {
         // Handle orientation change
         window.addEventListener('orientationchange', () => {
             setTimeout(resizeCanvas, 200);
-        });
-
-        // Keyboard accessibility
-        document.querySelectorAll('[role="button"]').forEach(button => {
-            button.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    button.click();
-                }
-            });
         });
     </script>
 </body>
