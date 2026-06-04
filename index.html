@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Congratulations Graduate! 🎓</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --gold: #ffd700;
+            --dark: #1a1a2e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Hero Section - Mobile Optimized */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+        }
+
+        .graduation-cap {
+            font-size: clamp(3rem, 15vw, 5rem);
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .graduation-cap:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-message {
+            font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+            color: white;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            line-height: 1.6;
+            padding: 0 0.5rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffed4e 100%);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            min-height: 55px;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s backwards;
+            width: 90%;
+            max-width: 300px;
+            touch-action: manipulation;
+        }
+
+        .cta-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Photo Section - Mobile Optimized */
+        .photo-section {
+            padding: 3rem 1rem;
+            background: white;
+            position: relative;
+        }
+
+        .photo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .photo-frame {
+            position: relative;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+            border-radius: 10px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            color: var(--dark);
+        }
+
+        /* Journey Timeline - Mobile Optimized */
+        .journey-section {
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--dark);
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .timeline {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateX(-50px);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+
+        .timeline-item.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .timeline-icon {
+            font-size: clamp(2rem, 6vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-item h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+        }
+
+        .timeline-item p {
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Wishes Section - Mobile Optimized */
+        .wishes-section {
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+        }
+
+        .wishes-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 600px) {
+            .wishes-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .wish-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            min-height: 180px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        .wish-card:active {
+            transform: scale(0.95);
+        }
+
+        .wish-card i {
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .wish-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            font-size: clamp(1.1rem, 4vw, 1.3rem);
+        }
+
+        .wish-card p {
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            line-height: 1.5;
+        }
+
+        /* Interactive Message - Mobile Optimized */
+        .message-section {
+            padding: 3rem 1rem;
+            background: white;
+            text-align: center;
+        }
+
+        .message-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 2rem 1.5rem;
+            border-radius: 30px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 100px;
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .message-text {
+            font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            color: var(--gold);
+            margin-top: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Footer - Mobile Optimized */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .footer-heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 1s forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Music Control - Mobile Optimized */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            width: 55px;
+            height: 55px;
+            min-height: 55px;
+            min-width: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            font-size: 1.3rem;
+            color: var(--primary);
+            transition: all 0.3s;
+            touch-action: manipulation;
+            border: none;
+        }
+
+        .music-control:active {
+            transform: scale(0.9);
+        }
+
+        .music-control.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(102, 126, 234, 0); }
+        }
+
+        /* Prevent zoom on double tap for iOS */
+        @media touch {
+            * {
+                touch-action: manipulation;
+            }
+        }
+
+        /* Landscape orientation optimization */
+        @media screen and (orientation: landscape) and (max-height: 500px) {
+            .hero {
+                min-height: auto;
+                padding: 2rem 1rem;
+            }
+            .graduation-cap {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="graduation-cap" onclick="throwConfetti()" role="button" tabindex="0" aria-label="Throw confetti">🎓</div>
+        <h1>Congratulations!</h1>
+        <p class="subtitle">You Did It! 🎉</p>
+        <p class="hero-message">
+            Today marks the beginning of a new chapter in your amazing journey. 
+            Your hard work, dedication, and perseverance have paid off!
+        </p>
+        <button class="cta-button" onclick="scrollToPhoto()" aria-label="View your gift">
+            <i class="fas fa-gift"></i> Open Your Gift
+        </button>
+    </section>
+
+    <!-- Photo Section -->
+    <section class="photo-section" id="photo">
+        <div class="photo-container">
+            <div class="photo-frame">
+                <img src="charie.jpg" alt="Graduate Photo">
+            </div>
+            <p class="photo-caption">
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+                Class of 2026
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+            </p>
+        </div>
+    </section>
+    <audio id="bg-music" loop>
+    <source src="renz.mp3" type="audio/mpeg">
+</audio>
+
+    <!-- Journey Section -->
+    <section class="journey-section">
+        <h2 class="section-title">Your Amazing Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-icon"><i class="fas fa-seedling"></i></div>
+                <h3>The Beginning</h3>
+                <p>You started this journey with dreams in your heart and determination in your soul.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon"><i class="fas fa-book-reader"></i></div>
+                <h3>Hard Work & Dedication</h3>
+                <p>Countless hours of studying, late nights, and unwavering commitment to excellence.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-icon"><i class="fas fa-trophy"></i></div>
+                <h3>Victory</h3>
+                <p>Today, you stand victorious! A graduate, ready to conquer the world!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section class="wishes-section">
+        <h2 class="section-title" style="color: white;">Wishes For You</h2>
+        <div class="wishes-container">
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Success wish">
+                <i class="fas fa-rocket"></i>
+                <h3>Success</h3>
+                <p>May your career soar to new heights and may you achieve all your dreams!</p>
+            </div>
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Happiness wish">
+                <i class="fas fa-heart"></i>
+                <h3>Happiness</h3>
+                <p>May your life be filled with joy, love, and endless beautiful moments!</p>
+            </div>
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Wisdom wish">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Wisdom</h3>
+                <p>May you continue to learn, grow, and inspire others along the way!</p>
+            </div>
+            <div class="wish-card" onclick="createSparkle(event)" role="button" tabindex="0" aria-label="Strength wish">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Strength</h3>
+                <p>May you have the courage to face any challenge that comes your way!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Message -->
+    <section class="message-section">
+        <div class="message-box">
+            <p class="message-text">
+                Congratulations on this incredible achievement! Your graduation is not just 
+                a milestone, but a testament to your hard work, resilience, and brilliant mind. 
+                As you step into this new chapter, remember that the world is waiting for your 
+                unique talents and contributions. Keep shining, keep dreaming, and keep being 
+                amazing. The future is yours to create!
+            </p>
+            <div class="signature">
+                With Love & Pride,<br>
+                COG Bunlan 💐
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">© 2026 - Congratulations Again! 🎊</p>
+    </footer>
+
+    <!-- Music Control -->
+    <button class="music-control" onclick="toggleMusic()" aria-label="Toggle music" title="Play Music">
+        <i class="fas fa-music" id="music-icon"></i>
+    </button>
+
+    <script>
+        // Confetti Animation - Optimized for Mobile
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let confetti = [];
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#ffd700', '#ff6b6b', '#4ecdc4'];
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function throwConfetti() {
+            // Limit confetti on mobile for performance
+            const count = window.innerWidth < 768 ? 50 : 100;
+            for (let i = 0; i < count; i++) {
+                confetti.push(new Confetti());
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            confetti.forEach((piece, index) => {
+                piece.update();
+                piece.draw();
+                
+                if (piece.y > canvas.height) {
+                    confetti.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        animateConfetti();
+
+        // Scroll Functions
+        function scrollToPhoto() {
+            document.getElementById('photo').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(throwConfetti, 500);
+        }
+
+        // Intersection Observer for Timeline
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Sparkle Effect
+        function createSparkle(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+            throwConfetti();
+        }
+
+     // Music Control
+let isPlaying = false;
+function toggleMusic() {
+    const icon = document.getElementById('music-icon');
+    const control = document.querySelector('.music-control');
+    const audio = document.getElementById('bg-music');
+    
+    isPlaying = !isPlaying;
+    if (isPlaying) {
+        icon.classList.remove('fa-music');
+        icon.classList.add('fa-pause');
+        control.classList.add('playing');
+        audio.play(); // This actually plays the music!
+    } else {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-music');
+        control.classList.remove('playing');
+        audio.pause(); // This pauses the music
+    }
+}
+        // Auto-throw confetti on load
+        window.addEventListener('load', () => {
+            setTimeout(throwConfetti, 500);
+            setTimeout(throwConfetti, 1500);
+        });
+
+        // Touch feedback for better UX
+        document.querySelectorAll('.wish-card, .cta-button, .music-control').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Prevent double-tap zoom on iOS
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', () => {
+            setTimeout(resizeCanvas, 200);
+        });
+
+        // Keyboard accessibility
+        document.querySelectorAll('[role="button"]').forEach(button => {
+            button.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    button.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
